@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eggcellent Order Front</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+      --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+      --space-12: 3rem; --space-16: 4rem; --space-20: 5rem;
+      --color-bg: #f7f6f2;
+      --color-surface: #f9f8f5;
+      --color-surface-2: #ffffff;
+      --color-border: #d4d1ca;
+      --color-text: #28251d;
+      --color-text-muted: #6f6d67;
+      --color-primary: #01696f;
+      --color-primary-hover: #0c4e54;
+      --color-primary-soft: #dceaea;
+      --color-success: #437a22;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-full: 9999px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+      --shadow-md: 0 10px 25px rgba(0,0,0,.08);
+      --font-body: 'Instrument Sans', sans-serif;
+      --font-display: 'Fraunces', serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      color: var(--color-text);
+      background: linear-gradient(180deg, #f7f6f2 0%, #f1efe8 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    .container { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
+      background: rgba(247, 246, 242, 0.9); border-bottom: 1px solid rgba(40,37,29,.08);
+    }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: var(--space-4) 0; gap: var(--space-4); }
+    .brand { display:flex; align-items:center; gap: .9rem; font-weight:700; }
+    .brand svg { width: 42px; height: 42px; color: var(--color-primary); }
+    .brand span { font-size: var(--text-lg); letter-spacing: -.02em; }
+    .pill {
+      display:inline-flex; align-items:center; gap:.5rem; padding:.45rem .8rem; border-radius: var(--radius-full);
+      background: var(--color-primary-soft); color: var(--color-primary); font-size: var(--text-sm); font-weight:600;
+    }
+    .hero { padding: var(--space-12) 0 var(--space-10); }
+    .hero-grid { display:grid; grid-template-columns: 1.15fr .85fr; gap: var(--space-8); align-items:center; }
+    .hero h1 {
+      font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.04; letter-spacing: -.03em; max-width: 12ch;
+      margin: var(--space-4) 0;
+    }
+    .hero p { color: var(--color-text-muted); max-width: 58ch; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap: .9rem; margin-top: var(--space-6); }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; min-height: 48px; padding: .85rem 1.1rem;
+      border-radius: var(--radius-md); font-size: var(--text-sm); font-weight:700; border:1px solid transparent;
+      transition: .18s ease;
+    }
+    .btn-primary { background: var(--color-primary); color: #fff; }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+    .btn-secondary { background: transparent; border-color: rgba(40,37,29,.12); }
+    .hero-card {
+      background: rgba(255,255,255,.8); border:1px solid rgba(40,37,29,.08); border-radius: 24px; padding: var(--space-6);
+      box-shadow: var(--shadow-md);
+    }
+    .egg-visual {
+      aspect-ratio: 1/1; border-radius: 22px; background:
+      radial-gradient(circle at 35% 35%, #fffdf6 0 18%, transparent 19%),
+      radial-gradient(circle at 65% 42%, #f8f2df 0 16%, transparent 17%),
+      radial-gradient(circle at 48% 68%, #f0e0bc 0 17%, transparent 18%),
+      linear-gradient(135deg, #f7f0da, #e8dcc0);
+      border:1px solid rgba(40,37,29,.08);
+      margin-bottom: var(--space-5);
+    }
+    .stat-grid { display:grid; grid-template-columns: repeat(3,1fr); gap: var(--space-4); margin-top: var(--space-5); }
+    .stat { background: var(--color-surface); border-radius: 16px; padding: var(--space-4); border:1px solid rgba(40,37,29,.08); }
+    .stat strong { display:block; font-size: var(--text-lg); }
+    .section { padding: var(--space-10) 0; }
+    .section-head { display:flex; justify-content:space-between; gap: var(--space-4); align-items:end; margin-bottom: var(--space-6); }
+    .section-head h2 { font-family: var(--font-display); font-size: var(--text-xl); }
+    .section-head p { color: var(--color-text-muted); max-width: 58ch; }
+    .packs { display:grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+    .card {
+      background: rgba(255,255,255,.75); border:1px solid rgba(40,37,29,.08); border-radius: 22px;
+      padding: var(--space-6); box-shadow: var(--shadow-sm);
+    }
+    .pack-tag { display:inline-block; font-size: var(--text-xs); font-weight:700; color: var(--color-primary); background: var(--color-primary-soft); padding:.35rem .6rem; border-radius: var(--radius-full); }
+    .price { font-size: var(--text-xl); font-weight:700; letter-spacing:-.03em; margin:.8rem 0 .35rem; }
+    .muted { color: var(--color-text-muted); }
+    ul.clean { list-style:none; display:grid; gap:.55rem; margin: var(--space-4) 0 var(--space-6); }
+    ul.clean li::before { content:"• "; color: var(--color-primary); font-weight:700; }
+    .steps { display:grid; grid-template-columns: repeat(4,1fr); gap: var(--space-4); }
+    .step-number {
+      width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-primary); color:#fff;
+      display:grid; place-items:center; font-weight:700; margin-bottom: .8rem;
+    }
+    .notice {
+      display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-5);
+    }
+    .notice .card strong { display:block; margin-bottom: .35rem; }
+    .cta {
+      padding: var(--space-10); border-radius: 28px; background: linear-gradient(135deg, #0f5b5e, #144245); color: #eff8f7;
+      display:grid; grid-template-columns: 1.2fr .8fr; gap: var(--space-6); align-items:center;
+    }
+    .cta h3 { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.08; margin-bottom: .8rem; }
+    .cta p { color: rgba(239,248,247,.82); }
+    .cta-box {
+      background: rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); border-radius: 20px; padding: var(--space-5);
+    }
+    footer { padding: var(--space-8) 0 var(--space-10); color: var(--color-text-muted); }
+    .small { font-size: var(--text-sm); }
+    @media (max-width: 940px) {
+      .hero-grid, .cta, .notice, .packs, .steps, .stat-grid { grid-template-columns: 1fr; }
+      .section-head { display:block; }
+      .hero h1 { max-width: 14ch; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand" aria-label="Eggcellent brand">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eggcellent logo">
+          <path d="M32 10C23 10 16 21 16 33c0 12 7 21 16 21s16-9 16-21C48 21 41 10 32 10Z" stroke="currentColor" stroke-width="4"/>
+          <path d="M32 22c-4 0-7 4-7 9 0 6 3 10 7 10s7-4 7-10c0-5-3-9-7-9Z" fill="currentColor" opacity=".16"/>
+        </svg>
+        <span>Eggcellent</span>
+      </div>
+      <a class="btn btn-secondary" href="./order.html">Order page</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Fresh eggs for your community</div>
+          <h1>Fresh eggs, simple ordering, easy delivery.</h1>
+          <p>We deliver fresh eggs to homes within your Prestige premises. Ordering is kept simple so families can place their weekly order in just a few steps.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./order.html">Start order</a>
+            <a class="btn btn-secondary" href="#packs">View packs</a>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><span class="muted small">Order window</span><strong>Fri - Sun</strong></div>
+            <div class="stat"><span class="muted small">Delivery area</span><strong>Prestige only</strong></div>
+            <div class="stat"><span class="muted small">Payment mode</span><strong>UPI / QR</strong></div>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="egg-visual" aria-hidden="true"></div>
+          <div class="pill" style="margin-bottom:1rem;">Community orders</div>
+          <h2 style="font-size:var(--text-lg); margin-bottom:.5rem;">Clear ordering details</h2>
+          <p class="muted small">Orders are accepted on Friday, Saturday, and Sunday. During checkout, customers can share their phone number, email, tower, and flat details for easy delivery.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="packs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Starter packs</h2>
+          </div>
+          <p>Choose the pack that suits your home best. Fixed pack sizes make ordering easy and help us deliver smoothly inside the community.</p>
+        </div>
+        <div class="packs">
+          <article class="card">
+            <span class="pack-tag">Starter</span>
+            <div class="price">6 eggs</div>
+            <p class="muted">Good for small households and first-time orders.</p>
+            <ul class="clean">
+              <li>Easy first order</li>
+              <li>Good for smaller weekly needs</li>
+              <li>Simple for regular home use</li>
+            </ul>
+            <a class="btn btn-primary" href="./order.html">Choose 6</a>
+          </article>
+          <article class="card">
+            <span class="pack-tag">Popular</span>
+            <div class="price">12 eggs</div>
+            <p class="muted">A practical pack for regular family use.</p>
+            <ul class="clean">
+              <li>Popular family choice</li>
+              <li>Easy weekly ordering</li>
+              <li>Suitable for regular home use</li>
+            </ul>
+            <a class="btn btn-primary" href="./order.html">Choose 12</a>
+          </article>
+          <article class="card">
+            <span class="pack-tag">Family</span>
+            <div class="price">30 eggs</div>
+            <p class="muted">Suitable for larger families or bigger weekly needs.</p>
+            <ul class="clean">
+              <li>Good value for larger homes</li>
+              <li>Less frequent reordering</li>
+              <li>Suitable for bigger weekly use</li>
+            </ul>
+            <a class="btn btn-primary" href="./order.html">Choose 30</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>How ordering works</h2>
+          </div>
+          <p>Ordering is kept simple so that families can place their order quickly.</p>
+        </div>
+        <div class="steps">
+          <article class="card"><div class="step-number">1</div><strong>Select pack</strong><p class="muted small">Pick 6, 12, or 30 eggs based on household need.</p></article>
+          <article class="card"><div class="step-number">2</div><strong>Enter details</strong><p class="muted small">Share name, phone, email, tower, and flat number.</p></article>
+          <article class="card"><div class="step-number">3</div><strong>Pay by QR</strong><p class="muted small">Complete UPI payment and enter transaction reference.</p></article>
+          <article class="card"><div class="step-number">4</div><strong>Get confirmation</strong><p class="muted small">Order is confirmed and ready for your delivery workflow.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container notice">
+        <article class="card">
+          <strong>Ordering rules</strong>
+          <p class="muted">Orders are accepted only on Friday, Saturday, and Sunday. Delivery is currently available only within your Prestige premises.</p>
+        </article>
+        <article class="card">
+          <strong>Checkout details to capture</strong>
+          <p class="muted">Store.link lets you edit checkout form fields and collect the default Name, Email, Phone, and Address fields, while also allowing additional fields to collect more data during checkout. Order notifications can also be enabled from Settings &gt; Orders so you receive an email each time an order is placed. [page:4][page:3]</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cta">
+        <div>
+          <h3>Fresh eggs for homes in your community.</h3>
+          <p>We keep the process simple: choose a pack, place your order, make payment, and receive your eggs within the community delivery area.</p>
+        </div>
+        <div class="cta-box">
+          <p class="small" style="margin-bottom:.8rem; color:rgba(239,248,247,.74);">Current action</p>
+          <a class="btn btn-primary" style="width:100%; background:#fff; color:#0f5b5e;" href="./order.html">Open order page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container small">Eggcellent community egg ordering page.</div>
+  </footer>
+</body>
+</html>
